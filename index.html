@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Змейка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="mode-selector">
+            <button id="classic-btn" class="mode-btn mode-btn-active">Классическая игра</button>
+            <button id="advanced-btn" class="mode-btn">Продвинутый режим</button>
+        </div>
+
+        <div id="advanced-setup" class="advanced-setup hidden">
+            <label for="field-size">Размер поля (от 2 до 25):</label>
+            <input type="number" id="field-size" min="2" max="25" value="10">
+            <span id="size-error" class="size-error hidden"></span>
+        </div>
+
+        <div class="score-panel">
+            <div class="score-display">
+                <span class="score-label">Очки:</span>
+                <span id="score" class="score-value">0</span>
+            </div>
+            <div id="best-result-container" class="best-result-container hidden">
+                <span class="best-label">Лучший результат:</span>
+                <span id="best-score" class="best-value">0</span>
+            </div>
+        </div>
+
+        <div id="game-field-wrapper">
+            <div id="game-field" class="game-field"></div>
+        </div>
+
+        <button id="restart-btn" class="restart-btn hidden">Начать заново</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

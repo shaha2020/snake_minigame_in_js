@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.mode-selector {
+    display: flex;
+    gap: 12px;
+}
+
+.mode-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #a2d2ff;
+    background: #0f3460;
+    border: 2px solid #e94560;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    background: #1a4a7a;
+    color: #fff;
+}
+
+.mode-btn.mode-btn-active {
+    background: #e94560;
+    color: #1a1a2e;
+}
+
+.advanced-setup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.advanced-setup.hidden {
+    display: none;
+}
+
+.advanced-setup label {
+    color: #a2d2ff;
+    font-size: 0.95rem;
+}
+
+.advanced-setup input {
+    width: 80px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 2px solid #e94560;
+    border-radius: 6px;
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.size-error {
+    color: #e94560;
+    font-size: 0.85rem;
+}
+
+.size-error.hidden {
+    display: none;
+}
+
+.score-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #0f3460;
+    border-radius: 8px;
+    border: 2px solid #e94560;
+}
+
+.score-display {
+    font-size: 1.5rem;
+    color: #e94560;
+    font-weight: bold;
+}
+
+.score-label,
+.best-label {
+    margin-right: 8px;
+    color: #a2d2ff;
+}
+
+.best-result-container {
+    font-size: 1rem;
+    color: #ffd166;
+}
+
+.best-result-container.hidden {
+    display: none;
+}
+
+.game-field {
+    display: grid;
+    grid-template-columns: repeat(var(--field-size, 10), 1fr);
+    grid-template-rows: repeat(var(--field-size, 10), 1fr);
+    gap: 2px;
+    padding: 8px;
+    background: #0f3460;
+    border-radius: 8px;
+    border: 3px solid #e94560;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+    width: min(90vw, 400px);
+    aspect-ratio: 1;
+}
+
+.cell {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #1a1a2e;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+.cell.snake {
+    background: #2ec650;
+    box-shadow: inset 0 0 8px rgba(46, 198, 80, 0.8);
+}
+
+.cell.snake-head {
+    background: #22c55e;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+}
+
+.cell.apple {
+    background: #1a1a2e;
+    position: relative;
+}
+
+.cell.apple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    background: #e94560;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-field.game-over {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.restart-btn {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    background: #e94560;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+    background: #ff6b6b;
+    transform: scale(1.05);
+}
+
+.restart-btn:active {
+    transform: scale(0.98);
+}
+
+.restart-btn.hidden {
+    display: none;
+}
